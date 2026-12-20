@@ -1,0 +1,556 @@
+{
+  "bcu_type": "network-associated",
+  "anchor_id": "EVENT",
+  "event_id": "N005",
+  "source_info_sequence": [
+    {
+      "class_name": "org.example.sample.group05.AppClass01$5",
+      "method_name": "run",
+      "signature": "Lorg/example/sample/group05/AppClass01$5;->run()V",
+      "input_parameters": "()V",
+      "source_code": "@Override // java.lang.Thread, java.lang.Runnable\npublic void run() {\nMap<String, List<String>> headers = AppClass01.this._serverClient.loadHeaders(AppClass01.this._bannerUrl);\nAppClass01.this._lastResponseHeaders = headers;\nif (headers != null) {\nif (AppClass01.this._headersReceiver == null || AppClass01.this._headersReceiver.onAdHeadersReceived(AppClass01.this._lastResponseHeaders)) {\nAppClass01.this._bannerBrowser.loadUrl(AppClass01.this._bannerUrl);\n}\n}\n}",
+      "davik_data": "54 31 ca 0454 11 d9 0454 32 ca 0454 22 d0 046e 20 18 08 21 000c 0054 31 ca 045b 10 d6 0438 00 16 0054 31 ca 0454 11 d5 0438 01 11 0054 31 ca 0454 11 d5 0454 32 ca 0454 22 d6 0472 20 6a 09 21 000a 0139 01 03 000e 0054 31 ca 0454 11 ce 0454 32 ca 0454 22 d0 046e 20 12 09 21 0028 f4",
+      "matched": true,
+      "entity_id": "M001",
+      "depth": 0,
+      "raw_stack_line": "at org.example.sample.group05.AppClass01$5.run()"
+    },
+    {
+      "class_name": "org.example.sample.group02.AppClass03",
+      "method_name": "loadHeaders",
+      "signature": "Lorg/example/sample/group02/AppClass03;->loadHeaders(Ljava/lang/String;)Ljava/util/Map;",
+      "input_parameters": "(Ljava/lang/String;)Ljava/util/Map;",
+      "source_code": "public Map<String, List<String>> loadHeaders(String url) throws IOException {\ntry {\nHttpURLConnection.setFollowRedirects(false);\nURL testURL = new URL(url + \"&test=1\");\nHttpURLConnection con = (HttpURLConnection) testURL.openConnection();\ncon.setRequestMethod(\"HEAD\");\nint iResp = con.getResponseCode();\nMap<String, List<String>> resp = con.getHeaderFields();\nif (iResp != OK_RESPONSE) {\nreturn null;\n}\nreturn resp;\n} catch (Exception e) {\nreturn null;\n}\n}",
+      "davik_data": "12 0312 0571 10 3c 0b 05 0022 04 7e 0222 05 6b 0270 10 07 0b 05 006e 20 10 0b 85 000c 051a 06 4e 006e 20 10 0b 65 000c 056e 10 16 0b 05 000c 0570 20 41 0b 54 006e 10 45 0b 04 000c 001f 00 7c 021a 05 33 026e 20 3e 0b 50 006e 10 3a 0b 00 000a 026e 10 37 0b 00 000c 0313 05 c8 0032 52 03 0012 0311 030d 0112 0328 fd",
+      "matched": true,
+      "entity_id": "M002",
+      "depth": 1,
+      "raw_stack_line": "at org.example.sample.group02.AppClass03.loadHeaders(java.lang.String)"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.huc.HttpURLConnectionImpl",
+      "method_name": "getResponseCode",
+      "entity_id": "M003",
+      "depth": 2,
+      "raw_stack_line": "at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.huc.HttpURLConnectionImpl",
+      "method_name": "getResponse",
+      "entity_id": "M004",
+      "depth": 3,
+      "raw_stack_line": "at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.huc.HttpURLConnectionImpl",
+      "method_name": "execute",
+      "entity_id": "M005",
+      "depth": 4,
+      "raw_stack_line": "at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.http.HttpEngine",
+      "method_name": "sendRequest",
+      "entity_id": "M006",
+      "depth": 5,
+      "raw_stack_line": "at com.android.okhttp.internal.http.HttpEngine.sendRequest"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.http.HttpEngine",
+      "method_name": "connect",
+      "entity_id": "M007",
+      "depth": 6,
+      "raw_stack_line": "at com.android.okhttp.internal.http.HttpEngine.connect"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.http.StreamAllocation",
+      "method_name": "newStream",
+      "entity_id": "M008",
+      "depth": 7,
+      "raw_stack_line": "at com.android.okhttp.internal.http.StreamAllocation.newStream"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.http.StreamAllocation",
+      "method_name": "findHealthyConnection",
+      "entity_id": "M009",
+      "depth": 8,
+      "raw_stack_line": "at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.http.StreamAllocation",
+      "method_name": "findConnection",
+      "entity_id": "M010",
+      "depth": 9,
+      "raw_stack_line": "at com.android.okhttp.internal.http.StreamAllocation.findConnection"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.io.RealConnection",
+      "method_name": "connect",
+      "entity_id": "M011",
+      "depth": 10,
+      "raw_stack_line": "at com.android.okhttp.internal.io.RealConnection.connect"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.io.RealConnection",
+      "method_name": "connectSocket",
+      "entity_id": "M012",
+      "depth": 11,
+      "raw_stack_line": "at com.android.okhttp.internal.io.RealConnection.connectSocket"
+    },
+    {
+      "class_name": "com.android.okhttp.internal.Platform",
+      "method_name": "connectSocket",
+      "entity_id": "M013",
+      "depth": 12,
+      "raw_stack_line": "at com.android.okhttp.internal.Platform.connectSocket"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source": "M001",
+      "target": "M002",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R002",
+      "source": "M002",
+      "target": "M003",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R003",
+      "source": "M003",
+      "target": "M004",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R004",
+      "source": "M004",
+      "target": "M005",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R005",
+      "source": "M005",
+      "target": "M006",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R006",
+      "source": "M006",
+      "target": "M007",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R007",
+      "source": "M007",
+      "target": "M008",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R008",
+      "source": "M008",
+      "target": "M009",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R009",
+      "source": "M009",
+      "target": "M010",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R010",
+      "source": "M010",
+      "target": "M011",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R011",
+      "source": "M011",
+      "target": "M012",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R012",
+      "source": "M012",
+      "target": "M013",
+      "type": "adjacent_in_observed_stack_order",
+      "provenance": "runtime"
+    },
+    {
+      "relation_id": "R013",
+      "source": "M013",
+      "target": "EVENT",
+      "type": "associated_with_observed_network_event",
+      "provenance": "hybrid"
+    }
+  ],
+  "network_evidence": {
+    "peer_alias": "P03",
+    "transport": "TCP",
+    "protocol": "HTTP",
+    "port": 80,
+    "tcp_segments": 28,
+    "http_exchanges": 8
+  },
+  "requests": [
+    {
+      "direction": "outbound",
+      "type": "SYN",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "SYN"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "SYN-ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "SYN",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "method": "HEAD",
+      "query_fields": {
+        "widgetid": "nonempty_masked",
+        "guid": "nonempty_masked",
+        "v": "nonempty_masked",
+        "hid": "literal_null",
+        "aid": "nonempty_masked",
+        "tlat": "literal_zero",
+        "tlon": "literal_zero",
+        "p": "nonempty_masked",
+        "test": "nonempty_masked"
+      },
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "inbound",
+      "type": "DATA",
+      "protocol": "HTTP",
+      "status_code": 200,
+      "tcp_flags": [
+        "PSH",
+        "ACK"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "type": "ACK",
+      "protocol": "HTTP",
+      "tcp_flags": [
+        "ACK"
+      ]
+    }
+  ]
+}
