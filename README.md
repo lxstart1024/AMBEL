@@ -8,4 +8,4 @@ The code controls which evidence is visible to each model and how it is organize
 
 ## `data/`
 
-This folder contains selected, redacted BCUs from one Android application. The sample illustrates the input format for network-associated (`result_n/`), component-associated (`result_c/`), and statically supported (`result_s/`) BCUs.
+This folder contains selected, redacted BCUs from one Android application. The sample illustrates the input format for network-associated (`result_n/`), component-associated (`result_c/`), and statically-supported (`result_s/`) BCUs.
